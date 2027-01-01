@@ -11,7 +11,33 @@
           "verify_ssl": "Sahkan Sijil SSL"
         },
         "data_description": {
-          "server_url": "URL asas pelayan Evolution API anda (cth., pelayan-anda.com)",
+          "server_url": "URL asas pelayan Evolution API anda (cth., {example_url})",
+          "instance_id": "Pengecam unik untuk instans WhatsApp anda",
+          "api_key": "Kunci pengesahan Evolution API anda",
+          "verify_ssl": "Dayakan pengesahan sijil SSL (disyorkan untuk produksi)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Masukkan kunci API baharu",
+        "description": "Pelayan menolak kunci API untuk {name}. Masukkan kunci baharu. Tetapan lain kekal sama.",
+        "data": {
+          "api_key": "Kunci API"
+        },
+        "data_description": {
+          "api_key": "Anda boleh mendapatkannya dalam pengurus Evolution API"
+        }
+      },
+      "reconfigure": {
+        "title": "Tukar butiran pelayan",
+        "description": "Penerima tersimpan anda dikekalkan.",
+        "data": {
+          "server_url": "URL Pelayan",
+          "instance_id": "ID Instans",
+          "api_key": "Kunci API",
+          "verify_ssl": "Sahkan Sijil SSL"
+        },
+        "data_description": {
+          "server_url": "Alamat pelayan Evolution API anda",
           "instance_id": "Pengecam unik untuk instans WhatsApp anda",
           "api_key": "Kunci pengesahan Evolution API anda",
           "verify_ssl": "Dayakan pengesahan sijil SSL (disyorkan untuk produksi)"
@@ -22,10 +48,14 @@
       "cannot_connect": "Gagal menyambung ke pelayan Evolution API. Sila semak URL pelayan.",
       "invalid_auth": "Kunci API tidak sah. Sila semak kelayakan anda.",
       "instance_not_connected": "Instans WhatsApp tidak disambungkan. Sila imbas kod QR di papan pemuka Evolution API.",
-      "unknown": "Ralat tidak dijangka berlaku. Sila semak log untuk butiran lanjut."
+      "instance_not_found": "Instans tidak ditemui. Semak ID instans dan URL pelayan.",
+      "unknown": "Ralat tidak dijangka berlaku. Sila semak log untuk butiran lanjut.",
+      "license_required": "Evolution API perlu diaktifkan. Buka halaman pengurusnya untuk mengaktifkannya."
     },
     "abort": {
-      "already_configured": "Instans Evolution API ini telah dikonfigurasikan."
+      "already_configured": "Instans Evolution API ini telah dikonfigurasikan.",
+      "reauth_successful": "Kunci API baharu telah disimpan.",
+      "reconfigure_successful": "Butiran pelayan telah disimpan."
     }
   },
   "options": {
@@ -44,7 +74,121 @@
     "error": {
       "cannot_connect": "Gagal menyambung ke pelayan Evolution API.",
       "invalid_auth": "Kunci API tidak sah.",
-      "instance_not_connected": "Instans WhatsApp tidak disambungkan."
+      "instance_not_connected": "Instans WhatsApp tidak disambungkan.",
+      "instance_not_found": "Instans tidak ditemui. Semak ID instans dan URL pelayan.",
+      "license_required": "Evolution API perlu diaktifkan. Buka halaman pengurusnya untuk mengaktifkannya."
+    }
+  },
+  "config_subentries": {
+    "recipient": {
+      "entry_type": "Penerima",
+      "initiate_flow": {
+        "user": "Tambah penerima",
+        "reconfigure": "Edit penerima"
+      },
+      "step": {
+        "user": {
+          "title": "Tambah penerima",
+          "description": "Kepada siapa anda mahu menghantar mesej?",
+          "menu_options": {
+            "group": "Kumpulan",
+            "person": "Individu"
+          }
+        },
+        "load": {
+          "title": "Memuatkan senarai"
+        },
+        "group": {
+          "title": "Kumpulan",
+          "description": "Pilih kumpulan daripada senarai, atau taip ID kumpulan.",
+          "data": {
+            "target": "Kumpulan",
+            "name": "Nama",
+            "refresh": "Segar semula senarai"
+          },
+          "data_description": {
+            "target": "ID kumpulan kelihatan seperti 120363000000000000@g.us.",
+            "name": "Biarkan kosong untuk menggunakan nama daripada senarai. Diperlukan jika anda menaip nilai.",
+            "refresh": "Tandakan dan hantar untuk mendapatkan semula senarai kumpulan daripada WhatsApp. Borang akan dibuka semula."
+          }
+        },
+        "person": {
+          "title": "Individu",
+          "description": "Pilih kenalan daripada senarai, atau taip nombor telefon.",
+          "data": {
+            "target": "Individu",
+            "name": "Nama"
+          },
+          "data_description": {
+            "target": "Sertakan kod negara, contohnya 60123456789.",
+            "name": "Biarkan kosong untuk menggunakan nama daripada senarai. Diperlukan jika anda menaip nilai."
+          }
+        }
+      },
+      "progress": {
+        "load_list": "Memuatkan senarai daripada pelayan. Ini boleh mengambil masa sehingga dua minit."
+      },
+      "error": {
+        "list_not_loaded": "Senarai tidak dapat dimuatkan. Anda masih boleh menaip nilai.",
+        "target_required": "Pilih atau taip penerima.",
+        "invalid_group": "Ini bukan ID kumpulan. Pilih kumpulan daripada senarai, atau taip ID kumpulan.",
+        "invalid_number": "Ini bukan nombor telefon. Gunakan 7 hingga 15 digit, termasuk kod negara.",
+        "name_required": "Masukkan nama.",
+        "name_unchanged": "Anda menukar penerima ini. Semak nama, kemudian hantar semula.",
+        "not_on_whatsapp": "Nombor ini tiada di WhatsApp. Pastikan ia mempunyai kod negara.",
+        "already_configured": "Penerima ini telah ditambah."
+      },
+      "abort": {
+        "already_configured": "Penerima ini telah ditambah.",
+        "reconfigure_successful": "Penerima dikemas kini."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "connection_status": {
+        "name": "Status Sambungan"
+      },
+      "groups": {
+        "name": "Kumpulan"
+      }
+    },
+    "button": {
+      "refresh_groups": {
+        "name": "Segar Semula Kumpulan"
+      },
+      "refresh_connection": {
+        "name": "Segar Semula Sambungan"
+      }
+    },
+    "media_player": {
+      "voice_speaker": {
+        "name": "Pembesar Suara"
+      }
+    }
+  },
+  "exceptions": {
+    "path_not_allowed": {
+      "message": "Fail tidak boleh dihantar dari folder ini: {path}. Alihkan fail ke /config/www atau folder media, atau tambah foldernya ke allowlist_external_dirs dalam configuration.yaml."
+    },
+    "no_loaded_entry": {
+      "message": "Tiada pelayan Evolution API dimuatkan. Semak integrasi dalam Tetapan > Peranti & perkhidmatan."
+    },
+    "recipient_not_found": {
+      "message": "Ini bukan penerima tersimpan. Pilih entiti notify milik Evolution API."
+    },
+    "recipient_not_loaded": {
+      "message": "Pelayan Evolution API bagi penerima ini tidak dimuatkan. Semak integrasi dalam Tetapan > Peranti & perkhidmatan."
+    }
+  },
+  "issues": {
+    "disconnected": {
+      "title": "WhatsApp terputus sambungan daripada {name}",
+      "description": "Mesej tidak dapat dihantar sehingga WhatsApp disambungkan semula. Buka pengurus Evolution API dan imbas kod QR dengan telefon anda. Amaran ini hilang secara automatik setelah WhatsApp disambungkan."
+    },
+    "unreachable": {
+      "title": "{name} tidak bertindak balas",
+      "description": "Home Assistant tidak menerima jawapan yang sah daripada pelayan Evolution API, jadi mesej tidak dapat dihantar. Semak bahawa pelayan sedang berjalan dan diaktifkan, serta URL pelayan dan ID instans adalah betul. Amaran ini hilang secara automatik setelah pelayan bertindak balas semula."
     }
   },
   "services": {
@@ -54,7 +198,11 @@
       "fields": {
         "target": {
           "name": "Sasaran",
-          "description": "Nombor telefon penerima (cth., 60123456789) atau JID Kumpulan (cth., 123...@g.us)."
+          "description": "Nombor telefon penerima (cth., 60123456789) atau JID Kumpulan (cth., 123...@g.us). Gunakan sama ada ini atau Penerima."
+        },
+        "recipient": {
+          "name": "Penerima",
+          "description": "Penerima tersimpan, sebagai ganti Sasaran. Mesej dihantar melalui pelayan dan instans tempat ia ditambah, jadi biarkan ID Instans kosong."
         },
         "instance_id": {
           "name": "ID Instans",
@@ -84,7 +232,11 @@
       "fields": {
         "target": {
           "name": "Sasaran",
-          "description": "Nombor telefon penerima atau JID Kumpulan."
+          "description": "Nombor telefon penerima atau JID Kumpulan. Gunakan sama ada ini atau Penerima."
+        },
+        "recipient": {
+          "name": "Penerima",
+          "description": "Penerima tersimpan, sebagai ganti Sasaran. Mesej dihantar melalui pelayan dan instans tempat ia ditambah, jadi biarkan ID Instans kosong."
         },
         "instance_id": {
           "name": "ID Instans",
@@ -92,7 +244,7 @@
         },
         "media_url": {
           "name": "URL/Laluan Media",
-          "description": "URL, laluan setempat (/config/...), atau URI media-source://."
+          "description": "URL, laluan setempat (/config/www/...), atau URI media-source:// bagi media setempat."
         },
         "media_type": {
           "name": "Jenis Media",
@@ -118,7 +270,11 @@
       "fields": {
         "target": {
           "name": "Sasaran",
-          "description": "Nombor telefon penerima atau JID Kumpulan."
+          "description": "Nombor telefon penerima atau JID Kumpulan. Gunakan sama ada ini atau Penerima."
+        },
+        "recipient": {
+          "name": "Penerima",
+          "description": "Penerima tersimpan, sebagai ganti Sasaran. Mesej dihantar melalui pelayan dan instans tempat ia ditambah, jadi biarkan ID Instans kosong."
         },
         "instance_id": {
           "name": "ID Instans",
@@ -126,7 +282,7 @@
         },
         "audio_url": {
           "name": "URL/Laluan Audio",
-          "description": "URL, laluan setempat (/config/...), atau URI media-source://."
+          "description": "URL, laluan setempat (/config/www/...), atau URI media-source:// bagi media setempat atau teks-ke-pertuturan."
         },
         "delay": {
           "name": "Lengah (ms)",
@@ -140,7 +296,11 @@
       "fields": {
         "target": {
           "name": "Sasaran",
-          "description": "Nombor telefon penerima atau JID Kumpulan."
+          "description": "Nombor telefon penerima atau JID Kumpulan. Gunakan sama ada ini atau Penerima."
+        },
+        "recipient": {
+          "name": "Penerima",
+          "description": "Penerima tersimpan, sebagai ganti Sasaran. Mesej dihantar melalui pelayan dan instans tempat ia ditambah, jadi biarkan ID Instans kosong."
         },
         "instance_id": {
           "name": "ID Instans",
@@ -148,7 +308,7 @@
         },
         "sticker_url": {
           "name": "URL Pelekat",
-          "description": "URL ke pelekat (WebP) atau kandungan berkod base64."
+          "description": "URL, laluan setempat (/config/www/...), atau URI media-source:// bagi media setempat. Format WebP disyorkan."
         },
         "delay": {
           "name": "Lengah (ms)",
@@ -162,7 +322,11 @@
       "fields": {
         "target": {
           "name": "Sasaran",
-          "description": "Nombor telefon penerima atau JID Kumpulan."
+          "description": "Nombor telefon penerima atau JID Kumpulan. Gunakan sama ada ini atau Penerima."
+        },
+        "recipient": {
+          "name": "Penerima",
+          "description": "Penerima tersimpan, sebagai ganti Sasaran. Mesej dihantar melalui pelayan dan instans tempat ia ditambah, jadi biarkan ID Instans kosong."
         },
         "instance_id": {
           "name": "ID Instans",
@@ -196,7 +360,11 @@
       "fields": {
         "target": {
           "name": "Sasaran",
-          "description": "Nombor telefon penerima atau JID Kumpulan."
+          "description": "Nombor telefon penerima atau JID Kumpulan. Gunakan sama ada ini atau Penerima."
+        },
+        "recipient": {
+          "name": "Penerima",
+          "description": "Penerima tersimpan, sebagai ganti Sasaran. Mesej dihantar melalui pelayan dan instans tempat ia ditambah, jadi biarkan ID Instans kosong."
         },
         "instance_id": {
           "name": "ID Instans",
@@ -226,7 +394,11 @@
       "fields": {
         "target": {
           "name": "Sasaran",
-          "description": "Nombor telefon sembang atau JID Kumpulan."
+          "description": "Nombor telefon sembang atau JID Kumpulan. Gunakan sama ada ini atau Penerima."
+        },
+        "recipient": {
+          "name": "Penerima",
+          "description": "Penerima tersimpan, sebagai ganti Sasaran. Mesej dihantar melalui pelayan dan instans tempat ia ditambah, jadi biarkan ID Instans kosong."
         },
         "instance_id": {
           "name": "ID Instans",
@@ -239,6 +411,10 @@
         "reaction": {
           "name": "Emoji Reaksi",
           "description": "Emoji untuk reaksi. Biarkan kosong untuk membuang reaksi."
+        },
+        "from_me": {
+          "name": "Mesej Saya",
+          "description": "Matikan pilihan ini apabila memberi reaksi kepada mesej yang dihantar oleh orang lain dalam sembang peribadi."
         }
       }
     },
@@ -248,7 +424,11 @@
       "fields": {
         "target": {
           "name": "Sasaran",
-          "description": "Nombor telefon penerima atau JID Kumpulan."
+          "description": "Nombor telefon penerima atau JID Kumpulan. Gunakan sama ada ini atau Penerima."
+        },
+        "recipient": {
+          "name": "Penerima",
+          "description": "Penerima tersimpan, sebagai ganti Sasaran. Mesej dihantar melalui pelayan dan instans tempat ia ditambah, jadi biarkan ID Instans kosong."
         },
         "instance_id": {
           "name": "ID Instans",
